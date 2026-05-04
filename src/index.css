@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-track-green: #1A3A32;
+  --color-track-red: #B23B2B;
+  --color-track-white: #FFFFFF;
+}
+
+@layer base {
+  body {
+    @apply bg-track-green text-track-white font-sans overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .text-display-xl {
+    @apply text-[clamp(60px,15vw,120px)] font-black italic tracking-tighter leading-[0.9];
+  }
+  
+  .text-headline-lg {
+    @apply text-5xl md:text-7xl font-extrabold italic tracking-tight leading-none;
+  }
+
+  .text-label-sm {
+    @apply text-xs font-bold uppercase tracking-[0.2em];
+  }
+}
